@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Care Blog | Shade Analyzer - Tips, Guides & Expert Advice</title>
+    <meta name="description" content="Expert plant care tips, light measurement guides, and indoor gardening advice from Shade Analyzer. Learn how to help your plants thrive.">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .blog-page {
+            padding: 120px 0 80px;
+            min-height: 100vh;
+        }
+        .blog-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .blog-header h1 {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            margin-bottom: 16px;
+            color: var(--gray-900);
+        }
+        .blog-header p {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .blog-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+        .blog-card-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--green-100), var(--green-200));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .blog-card-image .icon {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+        }
+        .blog-card-image .icon svg {
+            width: 40px;
+            height: 40px;
+            color: var(--green-500);
+        }
+        .blog-card-content {
+            padding: 24px;
+        }
+        .blog-card-category {
+            display: inline-block;
+            background: var(--green-100);
+            color: var(--green-700);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .blog-card h2 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            color: var(--gray-900);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+        .blog-card p {
+            color: var(--gray-600);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .blog-card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8125rem;
+            color: var(--gray-500);
+        }
+        .blog-card-meta .read-time {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .featured-post {
+            grid-column: span 3;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+        .featured-post .blog-card-image {
+            height: 100%;
+            min-height: 350px;
+            border-radius: var(--radius-xl) 0 0 var(--radius-xl);
+        }
+        .featured-post .blog-card-content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .featured-post h2 {
+            font-size: 1.75rem;
+        }
+        .featured-post p {
+            font-size: 1rem;
+        }
+        .featured-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: linear-gradient(135deg, var(--green-500), var(--green-600));
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: var(--radius-full);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--green-600);
+            font-weight: 600;
+            margin-bottom: 32px;
+            transition: color 0.2s;
+        }
+        .back-link:hover {
+            color: var(--green-700);
+        }
+        @media (max-width: 992px) {
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 0 16px;
+            }
+            .featured-post {
+                grid-column: span 2;
+            }
+        }
+        @media (max-width: 768px) {
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            .featured-post {
+                grid-column: span 1;
+                grid-template-columns: 1fr;
+            }
+            .featured-post .blog-card-image {
+                min-height: 200px;
+                border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+            }
+            .blog-header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Blog Post Modal/Expanded View */
+        .blog-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 40px 20px;
+        }
+        .blog-modal.active {
+            display: block;
+        }
+        .blog-modal-content {
+            background: white;
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            position: relative;
+        }
+        .blog-modal-header {
+            height: 300px;
+            background: linear-gradient(135deg, var(--green-100), var(--green-200));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .blog-modal-header .icon {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-lg);
+        }
+        .blog-modal-header .icon svg {
+            width: 60px;
+            height: 60px;
+            color: var(--green-500);
+        }
+        .blog-modal-body {
+            padding: 48px;
+        }
+        .blog-modal-body h1 {
+            font-family: var(--font-display);
+            font-size: 2.25rem;
+            color: var(--gray-900);
+            margin-bottom: 16px;
+            line-height: 1.3;
+        }
+        .blog-modal-body .meta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+            color: var(--gray-500);
+            font-size: 0.9375rem;
+        }
+        .blog-modal-body .content {
+            color: var(--gray-700);
+            line-height: 1.9;
+            font-size: 1.0625rem;
+        }
+        .blog-modal-body .content h2 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--gray-900);
+            margin: 32px 0 16px;
+        }
+        .blog-modal-body .content p {
+            margin-bottom: 20px;
+        }
+        .blog-modal-body .content ul, .blog-modal-body .content ol {
+            margin-bottom: 20px;
+            padding-left: 24px;
+        }
+        .blog-modal-body .content li {
+            margin-bottom: 10px;
+        }
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.2s;
+        }
+        .close-modal:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 40 40" fill="none">
+                            <circle cx="20" cy="20" r="18" stroke="url(#logo-gradient)" stroke-width="2"/>
+                            <path d="M20 8C20 8 12 16 12 22C12 26.4183 15.5817 30 20 30C24.4183 30 28 26.4183 28 22C28 16 20 8 20 8Z" fill="url(#logo-gradient)"/>
+                            <circle cx="20" cy="10" r="4" fill="#FFD93D"/>
+                            <defs>
+                                <linearGradient id="logo-gradient" x1="0" y1="0" x2="40" y2="40">
+                                    <stop offset="0%" stop-color="#34D399"/>
+                                    <stop offset="100%" stop-color="#059669"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Shade Analyzer</span>
+                </a>
+                <div class="nav-actions">
+                    <a href="index.html#buy" class="btn btn-primary nav-cta">
+                        <span>Get Shade Analyzer</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="blog-page">
+        <div class="container">
+            <a href="index.html" class="back-link">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M15 10H5M5 10L10 5M5 10L10 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Back to Home
+            </a>
+
+            <div class="blog-header">
+                <h1>Plant Care Blog</h1>
+                <p>Expert tips, guides, and insights to help your plants thrive. Learn the science behind happy plants.</p>
+            </div>
+
+            <div class="blog-grid">
+                <!-- Featured Post -->
+                <article class="blog-card featured-post" data-post="1">
+                    <div class="blog-card-image">
+                        <span class="featured-badge">Featured</span>
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="5"/>
+                                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-card-category">Light Guide</span>
+                        <h2>Understanding PPFD: The Ultimate Guide to Plant Light Measurement</h2>
+                        <p>Discover why PPFD matters more than lux or lumens for your plants, and how to measure it accurately. This comprehensive guide will change how you think about plant lighting forever.</p>
+                        <div class="blog-card-meta">
+                            <span>December 5, 2024</span>
+                            <span class="read-time">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                8 min read
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 2 -->
+                <article class="blog-card" data-post="2">
+                    <div class="blog-card-image">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-card-category">Plant Care</span>
+                        <h2>Top 10 Low Light Plants That Actually Thrive in Dark Corners</h2>
+                        <p>Not every spot gets abundant sunlight. Discover the best plants for those challenging low-light areas in your home.</p>
+                        <div class="blog-card-meta">
+                            <span>December 3, 2024</span>
+                            <span class="read-time">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                6 min read
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 3 -->
+                <article class="blog-card" data-post="3">
+                    <div class="blog-card-image">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                <polyline points="9 22 9 12 15 12 15 22"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-card-category">Indoor Gardening</span>
+                        <h2>North vs South Facing Windows: A Complete Light Guide</h2>
+                        <p>Window direction dramatically affects plant health. Learn which plants work best for each orientation.</p>
+                        <div class="blog-card-meta">
+                            <span>November 28, 2024</span>
+                            <span class="read-time">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                5 min read
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 4 -->
+                <article class="blog-card" data-post="4">
+                    <div class="blog-card-image">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-card-category">Tech Guide</span>
+                        <h2>How to Use Your Shade Analyzer: Tips & Tricks</h2>
+                        <p>Get the most out of your Shade Analyzer with these expert tips and hidden features you might not know about.</p>
+                        <div class="blog-card-meta">
+                            <span>November 25, 2024</span>
+                            <span class="read-time">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                4 min read
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 5 -->
+                <article class="blog-card" data-post="5">
+                    <div class="blog-card-image">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-card-category">Plant Health</span>
+                        <h2>Signs Your Plant Isn't Getting Enough Light</h2>
+                        <p>Learn to recognize the subtle signs of light deficiency before it's too late. Your plants are trying to tell you something.</p>
+                        <div class="blog-card-meta">
+                            <span>November 20, 2024</span>
+                            <span class="read-time">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                5 min read
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 6 -->
+                <article class="blog-card" data-post="6">
+                    <div class="blog-card-image">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-card-category">Seasonal</span>
+                        <h2>Winter Plant Care: Adjusting for Shorter Days</h2>
+                        <p>As daylight decreases, your plants' needs change. Here's how to help them survive and thrive through winter.</p>
+                        <div class="blog-card-meta">
+                            <span>November 15, 2024</span>
+                            <span class="read-time">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                6 min read
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 7 -->
+                <article class="blog-card" data-post="7">
+                    <div class="blog-card-image">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                                <polyline points="2 17 12 22 22 17"/>
+                                <polyline points="2 12 12 17 22 12"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-card-category">Grow Lights</span>
+                        <h2>Grow Lights 101: Supplementing Natural Light</h2>
+                        <p>Everything you need to know about using grow lights effectively, from choosing the right type to optimal placement.</p>
+                        <div class="blog-card-meta">
+                            <span>November 10, 2024</span>
+                            <span class="read-time">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                7 min read
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 8 -->
+                <article class="blog-card" data-post="8">
+                    <div class="blog-card-image">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2a10 10 0 1 0 10 10H12V2z"/>
+                                <path d="M12 2a10 10 0 0 1 10 10"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-card-category">Science</span>
+                        <h2>The Science of Photosynthesis: Why Light Quality Matters</h2>
+                        <p>Dive into the fascinating science behind how plants use light, and why not all light is created equal.</p>
+                        <div class="blog-card-meta">
+                            <span>November 5, 2024</span>
+                            <span class="read-time">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                8 min read
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 9 -->
+                <article class="blog-card" data-post="9">
+                    <div class="blog-card-image">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-card-category">Community</span>
+                        <h2>From Plant Killer to Plant Parent: Customer Success Stories</h2>
+                        <p>Real stories from Shade Analyzer users who transformed their relationship with plants. Prepare to be inspired!</p>
+                        <div class="blog-card-meta">
+                            <span>October 30, 2024</span>
+                            <span class="read-time">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                5 min read
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Post 10 -->
+                <article class="blog-card" data-post="10">
+                    <div class="blog-card-image">
+                        <div class="icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                                <line x1="12" y1="17" x2="12.01" y2="17"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="blog-card-content">
+                        <span class="blog-card-category">FAQ</span>
+                        <h2>Bright Indirect Light: What Does It Actually Mean?</h2>
+                        <p>The most confusing term in plant care, finally explained. Plus, how to actually measure it in your space.</p>
+                        <div class="blog-card-meta">
+                            <span>October 25, 2024</span>
+                            <span class="read-time">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                    <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M8 5v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                </svg>
+                                4 min read
+                            </span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <!-- Blog Post Modals -->
+    <div class="blog-modal" id="blog-modal">
+        <div class="blog-modal-content">
+            <button class="close-modal" onclick="closeModal()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <div class="blog-modal-header">
+                <div class="icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="blog-modal-body">
+                <h1 id="modal-title">Blog Post Title</h1>
+                <div class="meta">
+                    <span id="modal-date">December 5, 2024</span>
+                    <span id="modal-read-time">8 min read</span>
+                </div>
+                <div class="content" id="modal-content">
+                    <!-- Content injected via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2024 Shade Analyzer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Blog post content
+        const blogPosts = {
+            1: {
+                title: "Understanding PPFD: The Ultimate Guide to Plant Light Measurement",
+                date: "December 5, 2024",
+                readTime: "8 min read",
+                content: `
+                    <p>If you've ever wondered why your plants aren't thriving despite being near a window, the answer likely lies in a measurement called PPFD. Let's dive into what it means and why it matters.</p>
+
+                    <h2>What is PPFD?</h2>
+                    <p>PPFD stands for Photosynthetic Photon Flux Density. In simple terms, it measures the amount of light that's actually useful for photosynthesis reaching your plant every second. It's measured in micromoles per square meter per second (μmol/m²/s).</p>
+
+                    <h2>Why PPFD Beats Lux and Lumens</h2>
+                    <p>Most smartphone apps measure light in lux or lumens. The problem? These measurements are based on human vision, not plant needs. Our eyes are most sensitive to green and yellow light, but plants primarily use red and blue wavelengths.</p>
+                    <p>A reading of 10,000 lux might seem bright to you, but if most of that light is in wavelengths plants can't use, your plant is essentially starving.</p>
+
+                    <h2>PPFD Ranges for Common Plants</h2>
+                    <ul>
+                        <li><strong>Low light plants (50-150 PPFD):</strong> Pothos, Snake Plant, ZZ Plant</li>
+                        <li><strong>Medium light plants (150-300 PPFD):</strong> Monstera, Philodendron, Peace Lily</li>
+                        <li><strong>High light plants (300-600 PPFD):</strong> Fiddle Leaf Fig, Bird of Paradise, Succulents</li>
+                        <li><strong>Full sun plants (600+ PPFD):</strong> Cacti, most vegetables, flowering plants</li>
+                    </ul>
+
+                    <h2>How Shade Analyzer Helps</h2>
+                    <p>The Shade Analyzer uses a professional-grade PPFD sensor to measure exactly what your plants need. No more guessing whether your "bright indirect light" is actually bright enough. Just real numbers that tell you exactly where your plants will thrive.</p>
+                `
+            },
+            2: {
+                title: "Top 10 Low Light Plants That Actually Thrive in Dark Corners",
+                date: "December 3, 2024",
+                readTime: "6 min read",
+                content: `
+                    <p>Not every home is blessed with abundant natural light. If you've got dark corners, hallways, or north-facing rooms, these plants will not just survive - they'll thrive.</p>
+
+                    <h2>1. Snake Plant (Sansevieria)</h2>
+                    <p>The ultimate low-light warrior. Snake plants can survive on as little as 50 PPFD and actually prefer being away from direct sunlight. Plus, they're nearly impossible to kill.</p>
+
+                    <h2>2. ZZ Plant (Zamioculcas zamiifolia)</h2>
+                    <p>With its glossy leaves and drought tolerance, the ZZ plant thrives in low light conditions. It can go weeks without water and still look stunning.</p>
+
+                    <h2>3. Pothos</h2>
+                    <p>This trailing beauty is perfect for shelves in darker rooms. While it grows faster in brighter light, it adapts remarkably well to low-light conditions.</p>
+
+                    <h2>4. Peace Lily</h2>
+                    <p>One of the few flowering plants that tolerates low light. Peace lilies will even tell you when they need water by dramatically drooping.</p>
+
+                    <h2>5. Cast Iron Plant (Aspidistra)</h2>
+                    <p>Named for its tough-as-nails constitution, this plant handles low light, irregular watering, and general neglect like a champion.</p>
+
+                    <h2>6-10: More Great Options</h2>
+                    <ul>
+                        <li><strong>Chinese Evergreen:</strong> Beautiful variegated leaves</li>
+                        <li><strong>Dracaena:</strong> Tall and dramatic</li>
+                        <li><strong>Spider Plant:</strong> Air-purifying and easy</li>
+                        <li><strong>Parlor Palm:</strong> Adds tropical vibes</li>
+                        <li><strong>Philodendron:</strong> Fast-growing and forgiving</li>
+                    </ul>
+
+                    <p>Pro tip: Use your Shade Analyzer to find the actual PPFD in your dark corners. You might be surprised to find some spots have more usable light than you think!</p>
+                `
+            },
+            3: {
+                title: "North vs South Facing Windows: A Complete Light Guide",
+                date: "November 28, 2024",
+                readTime: "5 min read",
+                content: `
+                    <p>The direction your windows face has a massive impact on the light your plants receive. Here's what you need to know about each orientation.</p>
+
+                    <h2>North-Facing Windows</h2>
+                    <p>In the Northern Hemisphere, north-facing windows receive the least direct sunlight. Typical PPFD readings: 50-150 μmol/m²/s.</p>
+                    <p><strong>Best plants:</strong> Ferns, Peace Lily, Snake Plant, ZZ Plant, Pothos</p>
+
+                    <h2>South-Facing Windows</h2>
+                    <p>The brightest orientation, receiving direct sunlight for most of the day. PPFD readings can exceed 800+ μmol/m²/s in direct sun.</p>
+                    <p><strong>Best plants:</strong> Cacti, Succulents, Fiddle Leaf Fig, Bird of Paradise, most flowering plants</p>
+
+                    <h2>East-Facing Windows</h2>
+                    <p>Gentle morning sun that's less intense than afternoon light. PPFD ranges from 200-500 μmol/m²/s during morning hours.</p>
+                    <p><strong>Best plants:</strong> Monstera, Philodendron, Calathea, most tropical plants</p>
+
+                    <h2>West-Facing Windows</h2>
+                    <p>Intense afternoon sun that can be too harsh for some plants. Similar PPFD to east-facing but with hotter, more intense light.</p>
+                    <p><strong>Best plants:</strong> Succulents, Jade Plant, Croton (with acclimation)</p>
+
+                    <h2>The Real-World Twist</h2>
+                    <p>These guidelines assume unobstructed windows. Buildings, trees, curtains, and overhangs all reduce light levels significantly. That's why measuring with a Shade Analyzer beats guessing every time.</p>
+                `
+            },
+            4: {
+                title: "How to Use Your Shade Analyzer: Tips & Tricks",
+                date: "November 25, 2024",
+                readTime: "4 min read",
+                content: `
+                    <p>Got your Shade Analyzer? Here's how to get the most out of it with tips and tricks you might not find in the manual.</p>
+
+                    <h2>Getting Started</h2>
+                    <ol>
+                        <li>Download the free app (iOS or Android)</li>
+                        <li>Turn on Bluetooth on your phone</li>
+                        <li>Open the app and tap "Connect Device"</li>
+                        <li>Your Shade Analyzer will pair automatically</li>
+                    </ol>
+
+                    <h2>Pro Tips for Accurate Readings</h2>
+                    <ul>
+                        <li><strong>Measure at plant height:</strong> Hold the sensor where your plant's leaves will be, not on the floor or ceiling</li>
+                        <li><strong>Take multiple readings:</strong> Light varies throughout the day - measure morning, noon, and afternoon</li>
+                        <li><strong>Check different spots:</strong> Even a few feet can make a big difference in light levels</li>
+                        <li><strong>Account for seasons:</strong> Summer and winter light levels can differ dramatically</li>
+                    </ul>
+
+                    <h2>Hidden Features</h2>
+                    <ul>
+                        <li><strong>History view:</strong> Track how light changes over time at saved locations</li>
+                        <li><strong>Plant matching:</strong> Get instant recommendations for plants that match your reading</li>
+                        <li><strong>Share results:</strong> Send your readings to fellow plant parents</li>
+                    </ul>
+
+                    <h2>Troubleshooting</h2>
+                    <p>If readings seem off, make sure the sensor lens is clean and you're not blocking it with your hand. The sensor should face the primary light source for accurate readings.</p>
+                `
+            },
+            5: {
+                title: "Signs Your Plant Isn't Getting Enough Light",
+                date: "November 20, 2024",
+                readTime: "5 min read",
+                content: `
+                    <p>Plants can't tell you they're unhappy, but they do show signs. Here's how to recognize when your plant is light-starved.</p>
+
+                    <h2>1. Leggy Growth</h2>
+                    <p>When plants stretch toward light with long, weak stems and sparse leaves, they're desperately searching for more light. This is called etiolation.</p>
+
+                    <h2>2. Small, Pale Leaves</h2>
+                    <p>New leaves coming in smaller or paler than older ones is a classic sign of insufficient light. The plant can't produce enough chlorophyll without adequate light.</p>
+
+                    <h2>3. Leaning Toward Windows</h2>
+                    <p>If your plant is dramatically leaning in one direction, it's phototropism - the plant growing toward its light source because there isn't enough.</p>
+
+                    <h2>4. No New Growth</h2>
+                    <p>A plant that's stopped producing new leaves or seems stuck might not have enough light energy to grow.</p>
+
+                    <h2>5. Dropping Lower Leaves</h2>
+                    <p>When light is scarce, plants sacrifice older, lower leaves to redirect energy to leaves that can actually photosynthesize.</p>
+
+                    <h2>6. Loss of Variegation</h2>
+                    <p>Variegated plants may revert to solid green in low light - the plant is trying to maximize its chlorophyll production.</p>
+
+                    <h2>The Solution</h2>
+                    <p>Don't just guess - measure! Use your Shade Analyzer to find out exactly how much light your plant is getting, then move it or supplement with grow lights as needed.</p>
+                `
+            },
+            6: {
+                title: "Winter Plant Care: Adjusting for Shorter Days",
+                date: "November 15, 2024",
+                readTime: "6 min read",
+                content: `
+                    <p>Winter brings dramatic changes in light levels. Here's how to help your plants adapt and thrive during the darker months.</p>
+
+                    <h2>Understanding Winter Light</h2>
+                    <p>In winter, the sun is lower in the sky, days are shorter, and light intensity decreases. A spot that got 400 PPFD in summer might only get 150 PPFD in December.</p>
+
+                    <h2>Adjust Watering</h2>
+                    <p>Less light means slower growth and less water usage. Reduce watering frequency - overwatering in winter is the #1 cause of plant death.</p>
+
+                    <h2>Move Plants Closer to Windows</h2>
+                    <p>That spot 6 feet from the window that worked in summer might not cut it in winter. Use your Shade Analyzer to find new optimal locations.</p>
+
+                    <h2>Consider Grow Lights</h2>
+                    <p>If natural light drops too low, supplemental grow lights can make the difference between surviving and thriving.</p>
+
+                    <h2>Pause Fertilizing</h2>
+                    <p>Most plants go semi-dormant in winter. Hold off on fertilizer until spring when growth resumes.</p>
+
+                    <h2>Watch for Drafts</h2>
+                    <p>Moving plants closer to windows can expose them to cold drafts. Make sure windows are properly sealed.</p>
+
+                    <h2>Clean Those Leaves</h2>
+                    <p>Dusty leaves can't photosynthesize efficiently. Give your plants a gentle wipe to maximize their light absorption.</p>
+                `
+            },
+            7: {
+                title: "Grow Lights 101: Supplementing Natural Light",
+                date: "November 10, 2024",
+                readTime: "7 min read",
+                content: `
+                    <p>When natural light isn't enough, grow lights can transform any space into a thriving indoor garden. Here's everything you need to know.</p>
+
+                    <h2>Types of Grow Lights</h2>
+                    <ul>
+                        <li><strong>LED:</strong> Most efficient, low heat, long lifespan. Best overall choice.</li>
+                        <li><strong>Fluorescent:</strong> Good for seedlings and low-light plants. Affordable but less efficient.</li>
+                        <li><strong>HID (High-Intensity Discharge):</strong> Very powerful but hot and expensive to run. Overkill for most home use.</li>
+                    </ul>
+
+                    <h2>Understanding Light Spectrum</h2>
+                    <p>Plants need blue light (400-500nm) for foliage growth and red light (600-700nm) for flowering. Full-spectrum LEDs provide both.</p>
+
+                    <h2>How Much Light Do You Need?</h2>
+                    <ul>
+                        <li><strong>Low light plants:</strong> 50-150 PPFD, 8-10 hours daily</li>
+                        <li><strong>Medium light plants:</strong> 150-300 PPFD, 10-12 hours daily</li>
+                        <li><strong>High light plants:</strong> 300-600 PPFD, 12-14 hours daily</li>
+                    </ul>
+
+                    <h2>Placement Tips</h2>
+                    <p>Light intensity drops dramatically with distance. A light 6 inches from your plant provides about 4x more intensity than the same light at 12 inches.</p>
+
+                    <h2>Using Shade Analyzer with Grow Lights</h2>
+                    <p>Use your Shade Analyzer to measure actual PPFD output at plant level. This lets you adjust height and duration for optimal results.</p>
+                `
+            },
+            8: {
+                title: "The Science of Photosynthesis: Why Light Quality Matters",
+                date: "November 5, 2024",
+                readTime: "8 min read",
+                content: `
+                    <p>Understanding how plants use light can help you become a better plant parent. Let's explore the fascinating science behind photosynthesis.</p>
+
+                    <h2>What is Photosynthesis?</h2>
+                    <p>Photosynthesis is the process by which plants convert light energy into chemical energy (sugars). The basic equation: 6CO2 + 6H2O + light → C6H12O6 + 6O2</p>
+
+                    <h2>The Role of Chlorophyll</h2>
+                    <p>Chlorophyll is the green pigment that captures light energy. Interestingly, it absorbs red and blue light most efficiently while reflecting green - which is why plants appear green to us.</p>
+
+                    <h2>The Light Absorption Spectrum</h2>
+                    <p>Plants primarily use light in two ranges:</p>
+                    <ul>
+                        <li><strong>Blue light (400-500nm):</strong> Promotes vegetative growth, strong stems, and compact leaves</li>
+                        <li><strong>Red light (600-700nm):</strong> Drives photosynthesis most efficiently, promotes flowering</li>
+                    </ul>
+
+                    <h2>Why Lux Doesn't Work</h2>
+                    <p>Lux measures light as humans see it, weighted toward green-yellow wavelengths. Since plants barely use these wavelengths, lux readings are essentially useless for plant care.</p>
+
+                    <h2>PPFD: The Plant's Perspective</h2>
+                    <p>PPFD measures photons in the 400-700nm range - exactly what plants use. It's like measuring food in calories instead of just weight.</p>
+
+                    <h2>DLI: The Daily Total</h2>
+                    <p>DLI (Daily Light Integral) is the total PPFD your plant receives over 24 hours. Think of PPFD as the flow rate and DLI as the total amount delivered.</p>
+                `
+            },
+            9: {
+                title: "From Plant Killer to Plant Parent: Customer Success Stories",
+                date: "October 30, 2024",
+                readTime: "5 min read",
+                content: `
+                    <p>We've heard countless stories from customers who transformed their plant care journey with Shade Analyzer. Here are some of our favorites.</p>
+
+                    <h2>Jessica's Fiddle Leaf Fig Miracle</h2>
+                    <p>"I killed three Fiddle Leaf Figs before getting my Shade Analyzer. Turns out my 'bright' living room was only 80 PPFD - basically a cave for these sun-lovers. Moved it to a spot measuring 350 PPFD and it's grown 2 feet in 6 months!"</p>
+
+                    <h2>Marcus's Apartment Jungle</h2>
+                    <p>"I have a dark NYC apartment with one window. The Shade Analyzer helped me map out every corner and find spots I never knew had usable light. I went from 3 struggling plants to 47 thriving ones."</p>
+
+                    <h2>Sarah's Monstera Recovery</h2>
+                    <p>"My monstera hadn't produced a fenestrated leaf in 2 years. I thought it was a watering issue. Shade Analyzer showed it was only getting 90 PPFD. Moved it closer to the window (280 PPFD) and boom - fenestrations within a month!"</p>
+
+                    <h2>David's Grow Light Optimization</h2>
+                    <p>"I was running my grow lights 16 hours a day thinking more was better. Shade Analyzer showed I was actually giving my plants too much light - they were stressed! Dialed it back to 12 hours at the right intensity and everything bounced back."</p>
+
+                    <h2>The Common Thread</h2>
+                    <p>Every success story has one thing in common: replacing guesswork with data. When you know exactly what your plants are getting, you can give them exactly what they need.</p>
+                `
+            },
+            10: {
+                title: "Bright Indirect Light: What Does It Actually Mean?",
+                date: "October 25, 2024",
+                readTime: "4 min read",
+                content: `
+                    <p>"Bright indirect light" is the most common - and most confusing - term in plant care. Let's finally demystify it.</p>
+
+                    <h2>The Problem with Vague Terms</h2>
+                    <p>What's "bright" to one person might be "dim" to another. And "indirect" could mean anything from filtered through a sheer curtain to reflected off a wall 10 feet from a window.</p>
+
+                    <h2>What "Bright Indirect Light" Actually Means</h2>
+                    <p>In PPFD terms, bright indirect light typically means 200-400 μmol/m²/s. This is:</p>
+                    <ul>
+                        <li>Near (within 3-4 feet of) a bright window, but not in direct sun</li>
+                        <li>In direct sun that's filtered through a sheer curtain</li>
+                        <li>Reflected bright light from a white wall opposite a sunny window</li>
+                    </ul>
+
+                    <h2>Other Common Terms Translated</h2>
+                    <ul>
+                        <li><strong>Low light:</strong> 50-150 PPFD</li>
+                        <li><strong>Medium light:</strong> 150-250 PPFD</li>
+                        <li><strong>Bright indirect:</strong> 200-400 PPFD</li>
+                        <li><strong>Direct sun:</strong> 400-1000+ PPFD</li>
+                    </ul>
+
+                    <h2>Why Measuring Beats Guessing</h2>
+                    <p>Your eyes adapt to light conditions, making it nearly impossible to judge accurately. A room that feels bright might only have 100 PPFD - not enough for most plants labeled "bright indirect."</p>
+
+                    <h2>The Shade Analyzer Solution</h2>
+                    <p>Stop translating vague terms. Get a number, match it to your plant's needs, done. Your plants will thank you.</p>
+                `
+            }
+        };
+
+        // Open modal
+        document.querySelectorAll('.blog-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const postId = card.dataset.post;
+                const post = blogPosts[postId];
+                if (post) {
+                    document.getElementById('modal-title').textContent = post.title;
+                    document.getElementById('modal-date').textContent = post.date;
+                    document.getElementById('modal-read-time').textContent = post.readTime;
+                    document.getElementById('modal-content').innerHTML = post.content;
+                    document.getElementById('blog-modal').classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('blog-modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close on background click
+        document.getElementById('blog-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('blog-modal')) {
+                closeModal();
+            }
+        });
+
+        // Close on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+
+    <script src="js/main.js" defer></script>
+</body>
+</html>

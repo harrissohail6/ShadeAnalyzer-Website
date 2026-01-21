@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <title>Plant Health Checker - Diagnose Your Plant's Problems | Shade Analyzer</title>
+    <meta name="description" content="Free plant health diagnostic tool. Upload a photo or describe symptoms to identify light-related issues and get personalized care recommendations.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://shadeanalyzer.com/health-checker.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://shadeanalyzer.com/health-checker.html">
+    <meta property="og:title" content="Plant Health Checker - Diagnose Your Plant's Problems | Shade Analyzer">
+    <meta property="og:description" content="Free plant health diagnostic tool. Identify light-related issues and get care recommendations.">
+    <meta property="og:image" content="https://shadeanalyzer.com/images/og-image.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Health Checker Page Styles */
+        .checker-hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 50%, #A7F3D0 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .checker-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at 30% 20%, rgba(52, 211, 153, 0.3) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 80%, rgba(167, 139, 250, 0.2) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .checker-hero h1 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--gray-900);
+            margin-bottom: 1rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .checker-hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--green-500), var(--green-700));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .checker-hero p {
+            color: var(--gray-600);
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .checker-section {
+            padding: 80px 0 120px;
+            background: var(--gray-50);
+        }
+
+        .checker-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-500);
+            text-decoration: none;
+            margin-bottom: 25px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--green-600);
+        }
+
+        .checker-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 24px;
+            padding: 50px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .checker-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--green-400), var(--green-600));
+        }
+
+        .checker-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--gray-100);
+            padding-bottom: 20px;
+        }
+
+        .checker-tab {
+            flex: 1;
+            padding: 16px 24px;
+            background: var(--gray-50);
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: var(--gray-600);
+        }
+
+        .checker-tab:hover {
+            border-color: var(--green-300);
+            background: var(--green-50);
+        }
+
+        .checker-tab.active {
+            background: linear-gradient(135deg, var(--green-50), var(--green-100));
+            border-color: var(--green-500);
+            color: var(--green-700);
+        }
+
+        .checker-tab-icon {
+            font-size: 1.8rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Photo Upload */
+        .upload-zone {
+            border: 3px dashed var(--gray-300);
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--gray-50);
+        }
+
+        .upload-zone:hover {
+            border-color: var(--green-400);
+            background: var(--green-50);
+        }
+
+        .upload-zone.dragover {
+            border-color: var(--green-500);
+            background: var(--green-100);
+            transform: scale(1.02);
+        }
+
+        .upload-zone.has-image {
+            padding: 20px;
+        }
+
+        .upload-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .upload-zone h3 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.5rem;
+            color: var(--gray-800);
+            margin-bottom: 10px;
+        }
+
+        .upload-zone p {
+            color: var(--gray-500);
+            margin-bottom: 20px;
+        }
+
+        .upload-btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, var(--green-400), var(--green-600));
+            color: white;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 211, 153, 0.35);
+        }
+
+        .preview-container {
+            display: none;
+            position: relative;
+        }
+
+        .preview-container.show {
+            display: block;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 16px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .remove-image {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 36px;
+            height: 36px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Symptom Selector */
+        .symptom-section {
+            margin-bottom: 35px;
+        }
+
+        .symptom-section h3 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.3rem;
+            color: var(--gray-800);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .symptom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .symptom-btn {
+            padding: 16px;
+            background: var(--gray-50);
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .symptom-btn:hover {
+            border-color: var(--green-300);
+            background: var(--green-50);
+        }
+
+        .symptom-btn.selected {
+            border-color: var(--green-500);
+            background: linear-gradient(135deg, var(--green-50), var(--green-100));
+        }
+
+        .symptom-icon {
+            font-size: 1.5rem;
+        }
+
+        .symptom-text {
+            font-weight: 600;
+            color: var(--gray-700);
+            font-size: 0.95rem;
+        }
+
+        /* Plant Type Selector */
+        .plant-type-section {
+            margin-bottom: 35px;
+        }
+
+        .plant-type-section h3 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.3rem;
+            color: var(--gray-800);
+            margin-bottom: 18px;
+        }
+
+        .plant-search {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .plant-search input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .plant-search input:focus {
+            outline: none;
+            border-color: var(--green-400);
+            box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.1);
+        }
+
+        .plant-search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: var(--gray-400);
+        }
+
+        .plant-suggestions-list {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            max-height: 250px;
+            overflow-y: auto;
+            z-index: 100;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+        }
+
+        .plant-suggestions-list.show {
+            display: block;
+        }
+
+        .plant-suggestion-item {
+            padding: 14px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: background 0.2s ease;
+        }
+
+        .plant-suggestion-item:hover {
+            background: var(--green-50);
+        }
+
+        .selected-plant {
+            display: none;
+            padding: 16px 20px;
+            background: linear-gradient(135deg, var(--green-50), var(--green-100));
+            border: 2px solid var(--green-300);
+            border-radius: 12px;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .selected-plant.show {
+            display: flex;
+        }
+
+        .selected-plant-name {
+            flex: 1;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .remove-plant {
+            background: none;
+            border: none;
+            color: var(--gray-500);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* Diagnose Button */
+        .diagnose-btn {
+            width: 100%;
+            padding: 20px 35px;
+            background: linear-gradient(135deg, var(--green-400), var(--green-600));
+            border: none;
+            border-radius: 16px;
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            box-shadow: 0 8px 25px rgba(52, 211, 153, 0.35);
+        }
+
+        .diagnose-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(52, 211, 153, 0.45);
+        }
+
+        .diagnose-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Results */
+        .results-card {
+            display: none;
+            background: white;
+            border: 2px solid var(--green-200);
+            border-radius: 24px;
+            padding: 50px;
+            animation: fadeIn 0.5s ease;
+            box-shadow: 0 15px 50px rgba(52, 211, 153, 0.15);
+        }
+
+        .results-card.show {
+            display: block;
+        }
+
+        .diagnosis-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .diagnosis-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .diagnosis-title {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 2rem;
+            color: var(--gray-900);
+            margin-bottom: 10px;
+        }
+
+        .diagnosis-severity {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .severity-mild {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .severity-moderate {
+            background: #FED7AA;
+            color: #9A3412;
+        }
+
+        .severity-severe {
+            background: #FECACA;
+            color: #991B1B;
+        }
+
+        .diagnosis-sections {
+            display: grid;
+            gap: 25px;
+        }
+
+        .diagnosis-section {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-200);
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .diagnosis-section h3 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.2rem;
+            color: var(--gray-800);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .diagnosis-section p {
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+
+        .diagnosis-section ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .diagnosis-section li {
+            padding: 10px 0;
+            color: var(--gray-600);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .diagnosis-section li:last-child {
+            border-bottom: none;
+        }
+
+        .diagnosis-section li::before {
+            content: '✓';
+            color: var(--green-500);
+            font-weight: bold;
+        }
+
+        .light-recommendation {
+            background: linear-gradient(135deg, var(--green-50), #E0F2FE);
+            border: 2px solid var(--green-300);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .light-recommendation h3 {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.4rem;
+            color: var(--gray-800);
+            margin-bottom: 15px;
+        }
+
+        .light-recommendation p {
+            color: var(--gray-600);
+            margin-bottom: 20px;
+        }
+
+        .light-recommendation .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 30px;
+            background: linear-gradient(135deg, var(--green-400), var(--green-600));
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .light-recommendation .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(52, 211, 153, 0.4);
+        }
+
+        .try-again-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: var(--gray-100);
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            color: var(--gray-600);
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .try-again-btn:hover {
+            background: var(--gray-200);
+        }
+
+        /* Loading State */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .loading-overlay.show {
+            display: flex;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--gray-200);
+            border-top-color: var(--green-500);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 1.2rem;
+            color: var(--gray-600);
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .checker-card {
+                padding: 30px 20px;
+            }
+            .checker-tabs {
+                flex-direction: column;
+            }
+            .symptom-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .results-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Light Orbs Background -->
+    <div class="light-orbs" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+    </div>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container">
+            <p><span class="badge-new">NEW</span> Free shipping across the entire USA + 60-day happiness guarantee</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav" aria-label="Main navigation">
+                <a href="index.html" class="logo" aria-label="Shade Analyzer Home">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="20" cy="20" r="18" stroke="url(#logo-gradient)" stroke-width="2"/>
+                            <path d="M20 8C20 8 12 16 12 22C12 26.4183 15.5817 30 20 30C24.4183 30 28 26.4183 28 22C28 16 20 8 20 8Z" fill="url(#logo-gradient)"/>
+                            <circle cx="20" cy="10" r="4" fill="#FFD93D"/>
+                            <defs>
+                                <linearGradient id="logo-gradient" x1="0" y1="0" x2="40" y2="40">
+                                    <stop offset="0%" stop-color="#34D399"/>
+                                    <stop offset="100%" stop-color="#059669"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Shade Analyzer</span>
+                </a>
+
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="index.html#how-it-works" class="nav-link">How It Works</a></li>
+                    <li><a href="calculator.html" class="nav-link">Light Calculator</a></li>
+                    <li><a href="plants.html" class="nav-link">Plant Database</a></li>
+                    <li><a href="health-checker.html" class="nav-link active">Health Checker</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="index.html#buy" class="btn btn-primary nav-cta">
+                        <span>Get Shade Analyzer</span>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Analyzing your plant...</div>
+    </div>
+
+    <main>
+        <!-- Hero -->
+        <section class="checker-hero">
+            <div class="container">
+                <h1>Plant <span class="gradient-text">Health Checker</span></h1>
+                <p>Describe your plant's symptoms or upload a photo. Our AI-powered tool will diagnose light-related issues and recommend solutions.</p>
+            </div>
+        </section>
+
+        <!-- Checker -->
+        <section class="checker-section">
+            <div class="checker-container">
+                <a href="index.html" class="back-link">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 10H5M5 10L9 6M5 10L9 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Back to Home
+                </a>
+
+                <div class="checker-card" id="checker-form">
+                    <!-- Tab Selector -->
+                    <div class="checker-tabs">
+                        <button class="checker-tab active" data-tab="symptoms">
+                            <span class="checker-tab-icon">📋</span>
+                            Describe Symptoms
+                        </button>
+                        <button class="checker-tab" data-tab="photo">
+                            <span class="checker-tab-icon">📸</span>
+                            Upload Photo
+                        </button>
+                    </div>
+
+                    <!-- Symptoms Tab -->
+                    <div class="tab-content active" id="symptoms-tab">
+                        <!-- Plant Type -->
+                        <div class="plant-type-section">
+                            <h3>🌿 What type of plant do you have?</h3>
+                            <div class="plant-search">
+                                <span class="plant-search-icon">🔍</span>
+                                <input type="text" id="plant-search" placeholder="Search for your plant (e.g., Monstera, Pothos)...">
+                                <div class="plant-suggestions-list" id="plant-suggestions"></div>
+                            </div>
+                            <div class="selected-plant" id="selected-plant">
+                                <span class="selected-plant-emoji">🌿</span>
+                                <span class="selected-plant-name" id="selected-plant-name">Monstera</span>
+                                <button class="remove-plant" id="remove-plant">✕</button>
+                            </div>
+                        </div>
+
+                        <!-- Leaf Symptoms -->
+                        <div class="symptom-section">
+                            <h3>🍂 Leaf Symptoms (select all that apply)</h3>
+                            <div class="symptom-grid" id="leaf-symptoms">
+                                <button class="symptom-btn" data-symptom="yellowing">
+                                    <span class="symptom-icon">💛</span>
+                                    <span class="symptom-text">Yellowing leaves</span>
+                                </button>
+                                <button class="symptom-btn" data-symptom="browning">
+                                    <span class="symptom-icon">🤎</span>
+                                    <span class="symptom-text">Brown tips/edges</span>
+                                </button>
+                                <button class="symptom-btn" data-symptom="pale">
+                                    <span class="symptom-icon">🤍</span>
+                                    <span class="symptom-text">Pale/washed out</span>
+                                </button>
+                                <button class="symptom-btn" data-symptom="spots">
+                                    <span class="symptom-icon">⚫</span>
+                                    <span class="symptom-text">Dark spots</span>
+                                </button>
+                                <button class="symptom-btn" data-symptom="crispy">
+                                    <span class="symptom-icon">🥀</span>
+                                    <span class="symptom-text">Crispy/dry leaves</span>
+                                </button>
+                                <button class="symptom-btn" data-symptom="dropping">
+                                    <span class="symptom-icon">⬇️</span>
+                                    <span class="symptom-text">Leaves dropping</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Growth Symptoms -->
+                        <div class="symptom-section">
+                            <h3>📏 Growth Issues (select all that apply)</h3>
+                            <div class="symptom-grid" id="growth-symptoms">
+                                <button class="symptom-btn" data-symptom="leggy">
+                                    <span class="symptom-icon">📏</span>
+                                    <span class="symptom-text">Leggy/stretched</span>
+                                </button>
+                                <button class="symptom-btn" data-symptom="leaning">
+                                    <span class="symptom-icon">↗️</span>
+                                    <span class="symptom-text">Leaning toward light</span>
+                                </button>
+                                <button class="symptom-btn" data-symptom="slow">
+                                    <span class="symptom-icon">🐢</span>
+                                    <span class="symptom-text">Slow/no growth</span>
+                                </button>
+                                <button class="symptom-btn" data-symptom="small">
+                                    <span class="symptom-icon">🔬</span>
+                                    <span class="symptom-text">Small new leaves</span>
+                                </button>
+                                <button class="symptom-btn" data-symptom="noflower">
+                                    <span class="symptom-icon">🚫</span>
+                                    <span class="symptom-text">Won't flower</span>
+                                </button>
+                                <button class="symptom-btn" data-symptom="variegation">
+                                    <span class="symptom-icon">🎨</span>
+                                    <span class="symptom-text">Lost variegation</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Current Light -->
+                        <div class="symptom-section">
+                            <h3>💡 Current Light Situation</h3>
+                            <div class="symptom-grid" id="light-situation">
+                                <button class="symptom-btn" data-light="dark">
+                                    <span class="symptom-icon">🌑</span>
+                                    <span class="symptom-text">Dark corner</span>
+                                </button>
+                                <button class="symptom-btn" data-light="low">
+                                    <span class="symptom-icon">🌥️</span>
+                                    <span class="symptom-text">Low/indirect</span>
+                                </button>
+                                <button class="symptom-btn" data-light="medium">
+                                    <span class="symptom-icon">⛅</span>
+                                    <span class="symptom-text">Medium bright</span>
+                                </button>
+                                <button class="symptom-btn" data-light="bright">
+                                    <span class="symptom-icon">☀️</span>
+                                    <span class="symptom-text">Bright/direct sun</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Photo Tab -->
+                    <div class="tab-content" id="photo-tab">
+                        <div class="upload-zone" id="upload-zone">
+                            <div class="upload-icon">📷</div>
+                            <h3>Drop your plant photo here</h3>
+                            <p>or click to browse. We'll analyze visible symptoms.</p>
+                            <label class="upload-btn">
+                                Choose Photo
+                                <input type="file" id="photo-input" accept="image/*" hidden>
+                            </label>
+                        </div>
+                        <div class="preview-container" id="preview-container">
+                            <img id="preview-image" class="preview-image" src="" alt="Plant preview">
+                            <button class="remove-image" id="remove-image">✕</button>
+                        </div>
+
+                        <!-- Quick plant type for photo -->
+                        <div class="plant-type-section" style="margin-top: 30px;">
+                            <h3>🌿 What type of plant is this? (optional)</h3>
+                            <div class="plant-search">
+                                <span class="plant-search-icon">🔍</span>
+                                <input type="text" id="plant-search-photo" placeholder="Search for your plant...">
+                                <div class="plant-suggestions-list" id="plant-suggestions-photo"></div>
+                            </div>
+                            <div class="selected-plant" id="selected-plant-photo">
+                                <span class="selected-plant-emoji">🌿</span>
+                                <span class="selected-plant-name" id="selected-plant-name-photo">Monstera</span>
+                                <button class="remove-plant" id="remove-plant-photo">✕</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="diagnose-btn" id="diagnose-btn">
+                        🔍 Diagnose My Plant
+                    </button>
+                </div>
+
+                <!-- Results -->
+                <div class="results-card" id="results">
+                    <div class="diagnosis-header">
+                        <div class="diagnosis-icon" id="diagnosis-icon">⚠️</div>
+                        <h2 class="diagnosis-title" id="diagnosis-title">Light Stress Detected</h2>
+                        <span class="diagnosis-severity severity-moderate" id="diagnosis-severity">Moderate Issue</span>
+                    </div>
+
+                    <div class="diagnosis-sections">
+                        <div class="diagnosis-section">
+                            <h3>🔍 What's Happening</h3>
+                            <p id="diagnosis-explanation">Your plant is showing classic signs of insufficient light. The yellowing leaves and leggy growth indicate it's stretching to find more light.</p>
+                        </div>
+
+                        <div class="diagnosis-section">
+                            <h3>🩺 Likely Causes</h3>
+                            <ul id="diagnosis-causes">
+                                <li>Insufficient light for this plant species</li>
+                                <li>Plant placed too far from window</li>
+                                <li>Seasonal light reduction</li>
+                            </ul>
+                        </div>
+
+                        <div class="diagnosis-section">
+                            <h3>💊 Recommended Actions</h3>
+                            <ul id="diagnosis-actions">
+                                <li>Move closer to a bright window</li>
+                                <li>Consider a south or east-facing window</li>
+                                <li>Rotate plant weekly for even growth</li>
+                                <li>Prune leggy stems to encourage bushier growth</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="light-recommendation">
+                        <h3>📊 Know Your Exact Light Levels</h3>
+                        <p>Stop guessing! The Shade Analyzer measures precise PPFD readings so you know exactly where to place your plants for optimal health.</p>
+                        <a href="index.html#buy" class="btn">
+                            Get Shade Analyzer - $395
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <button class="try-again-btn" id="try-again">← Check Another Plant</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Shade Analyzer. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="index.html">Home</a>
+                    <a href="calculator.html">Light Calculator</a>
+                    <a href="plants.html">Plant Database</a>
+                    <a href="health-checker.html">Health Checker</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Plant database for search
+        const plantDatabase = [
+            { name: 'Monstera Deliciosa', emoji: '🌿', light: 'medium' },
+            { name: 'Pothos', emoji: '🍃', light: 'low' },
+            { name: 'Snake Plant', emoji: '🌱', light: 'low' },
+            { name: 'Fiddle Leaf Fig', emoji: '🌳', light: 'bright' },
+            { name: 'Peace Lily', emoji: '🌸', light: 'low' },
+            { name: 'Spider Plant', emoji: '🕷️', light: 'medium' },
+            { name: 'Rubber Plant', emoji: '🌳', light: 'medium' },
+            { name: 'ZZ Plant', emoji: '🌿', light: 'low' },
+            { name: 'Philodendron', emoji: '🌿', light: 'medium' },
+            { name: 'Calathea', emoji: '🍃', light: 'medium' },
+            { name: 'Bird of Paradise', emoji: '🌺', light: 'bright' },
+            { name: 'Dracaena', emoji: '🌴', light: 'low' },
+            { name: 'Boston Fern', emoji: '🌿', light: 'medium' },
+            { name: 'Aloe Vera', emoji: '🌱', light: 'bright' },
+            { name: 'Jade Plant', emoji: '💚', light: 'bright' },
+            { name: 'Chinese Evergreen', emoji: '🍀', light: 'low' },
+            { name: 'Alocasia', emoji: '🌿', light: 'bright' },
+            { name: 'Croton', emoji: '🍂', light: 'bright' },
+            { name: 'Orchid', emoji: '🌺', light: 'medium' },
+            { name: 'Succulent', emoji: '🌵', light: 'bright' },
+            { name: 'Cactus', emoji: '🌵', light: 'bright' },
+            { name: 'Ficus', emoji: '🌳', light: 'medium' },
+            { name: 'Palm', emoji: '🌴', light: 'medium' },
+            { name: 'Anthurium', emoji: '❤️', light: 'medium' },
+            { name: 'Dieffenbachia', emoji: '🌿', light: 'low' },
+            { name: 'English Ivy', emoji: '🍃', light: 'medium' },
+            { name: 'Hoya', emoji: '💚', light: 'medium' },
+            { name: 'String of Pearls', emoji: '📿', light: 'bright' },
+            { name: 'Prayer Plant', emoji: '🙏', light: 'medium' },
+            { name: 'Cast Iron Plant', emoji: '🌿', light: 'low' }
+        ];
+
+        // Diagnosis database
+        const diagnosisRules = {
+            tooLittleLight: {
+                symptoms: ['yellowing', 'leggy', 'leaning', 'slow', 'small', 'pale', 'variegation', 'noflower'],
+                icon: '🌑',
+                title: 'Insufficient Light',
+                severity: 'moderate',
+                severityText: 'Moderate Issue',
+                explanation: 'Your plant is showing classic signs of light starvation. When plants don\'t get enough light, they stretch toward any available light source, produce smaller leaves, and may lose their vibrant colors.',
+                causes: [
+                    'Plant placed too far from window',
+                    'North-facing or obstructed window',
+                    'Seasonal light reduction (winter months)',
+                    'Too many plants competing for the same light'
+                ],
+                actions: [
+                    'Move to a brighter location, ideally within 3 feet of a window',
+                    'Consider a south or east-facing window for more light',
+                    'Rotate plant 1/4 turn weekly for even growth',
+                    'Prune leggy stems to encourage bushier growth',
+                    'Consider a grow light supplement during winter'
+                ]
+            },
+            tooMuchLight: {
+                symptoms: ['browning', 'crispy', 'spots', 'pale'],
+                icon: '☀️',
+                title: 'Light Burn / Too Much Direct Sun',
+                severity: 'moderate',
+                severityText: 'Moderate Issue',
+                explanation: 'Your plant is showing signs of sunburn or light stress from too much direct sunlight. This is common when plants are placed in harsh afternoon sun or moved too quickly from low to bright light.',
+                causes: [
+                    'Direct harsh sunlight, especially afternoon sun',
+                    'Sudden move from low light to bright light',
+                    'Reflective surfaces amplifying light',
+                    'South or west-facing window without protection'
+                ],
+                actions: [
+                    'Move away from direct sunlight or add sheer curtains',
+                    'Relocate to a spot with bright indirect light',
+                    'Gradually acclimate plant when moving to brighter spots',
+                    'Remove severely damaged leaves to redirect energy',
+                    'Increase humidity to help recovery'
+                ]
+            },
+            stress: {
+                symptoms: ['dropping', 'yellowing', 'browning'],
+                icon: '😰',
+                title: 'General Plant Stress',
+                severity: 'mild',
+                severityText: 'Mild Issue',
+                explanation: 'Your plant is showing signs of stress that could be related to light, but might also involve watering or environmental factors. Light issues often compound other problems.',
+                causes: [
+                    'Recent change in location or light conditions',
+                    'Inconsistent watering combined with light stress',
+                    'Seasonal adjustment period',
+                    'Root stress affecting light utilization'
+                ],
+                actions: [
+                    'Check if plant was recently moved - give it time to adjust',
+                    'Ensure consistent watering schedule',
+                    'Verify current light matches plant needs',
+                    'Avoid moving plant again for several weeks',
+                    'Monitor new growth for improvement'
+                ]
+            },
+            severe: {
+                symptoms: ['yellowing', 'browning', 'dropping', 'crispy', 'spots'],
+                icon: '🚨',
+                title: 'Severe Light & Care Issues',
+                severity: 'severe',
+                severityText: 'Urgent Action Needed',
+                explanation: 'Your plant is showing multiple distress signals that suggest a combination of light issues and possibly other care problems. Immediate action is needed to prevent further decline.',
+                causes: [
+                    'Prolonged exposure to wrong light conditions',
+                    'Multiple stress factors compounding',
+                    'Possible root issues affecting light processing',
+                    'Environmental shock or sudden changes'
+                ],
+                actions: [
+                    'Assess and optimize light conditions immediately',
+                    'Check roots for rot or damage',
+                    'Trim all dead or dying foliage',
+                    'Ensure proper drainage and watering',
+                    'Consider repotting if root-bound',
+                    'Use Shade Analyzer to find the perfect spot'
+                ]
+            }
+        };
+
+        // State
+        let selectedPlant = null;
+        let selectedSymptoms = [];
+        let selectedLight = null;
+        let uploadedImage = null;
+
+        // Tab switching
+        document.querySelectorAll('.checker-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.checker-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.tab + '-tab').classList.add('active');
+            });
+        });
+
+        // Plant search functionality
+        function setupPlantSearch(inputId, suggestionsId, selectedId, nameId, removeId) {
+            const input = document.getElementById(inputId);
+            const suggestions = document.getElementById(suggestionsId);
+            const selected = document.getElementById(selectedId);
+            const nameEl = document.getElementById(nameId);
+            const removeBtn = document.getElementById(removeId);
+
+            input.addEventListener('input', () => {
+                const query = input.value.toLowerCase();
+                if (query.length < 2) {
+                    suggestions.classList.remove('show');
+                    return;
+                }
+
+                const matches = plantDatabase.filter(p =>
+                    p.name.toLowerCase().includes(query)
+                ).slice(0, 8);
+
+                if (matches.length > 0) {
+                    suggestions.innerHTML = matches.map(p => `
+                        <div class="plant-suggestion-item" data-name="${p.name}" data-emoji="${p.emoji}" data-light="${p.light}">
+                            <span>${p.emoji}</span>
+                            <span>${p.name}</span>
+                        </div>
+                    `).join('');
+                    suggestions.classList.add('show');
+
+                    suggestions.querySelectorAll('.plant-suggestion-item').forEach(item => {
+                        item.addEventListener('click', () => {
+                            selectedPlant = {
+                                name: item.dataset.name,
+                                emoji: item.dataset.emoji,
+                                light: item.dataset.light
+                            };
+                            nameEl.textContent = selectedPlant.name;
+                            selected.querySelector('.selected-plant-emoji').textContent = selectedPlant.emoji;
+                            selected.classList.add('show');
+                            input.value = '';
+                            suggestions.classList.remove('show');
+                        });
+                    });
+                } else {
+                    suggestions.classList.remove('show');
+                }
+            });
+
+            input.addEventListener('blur', () => {
+                setTimeout(() => suggestions.classList.remove('show'), 200);
+            });
+
+            removeBtn.addEventListener('click', () => {
+                selectedPlant = null;
+                selected.classList.remove('show');
+            });
+        }
+
+        setupPlantSearch('plant-search', 'plant-suggestions', 'selected-plant', 'selected-plant-name', 'remove-plant');
+        setupPlantSearch('plant-search-photo', 'plant-suggestions-photo', 'selected-plant-photo', 'selected-plant-name-photo', 'remove-plant-photo');
+
+        // Symptom selection
+        document.querySelectorAll('.symptom-btn[data-symptom]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.classList.toggle('selected');
+                const symptom = btn.dataset.symptom;
+                if (btn.classList.contains('selected')) {
+                    selectedSymptoms.push(symptom);
+                } else {
+                    selectedSymptoms = selectedSymptoms.filter(s => s !== symptom);
+                }
+            });
+        });
+
+        // Light situation selection (single select)
+        document.querySelectorAll('.symptom-btn[data-light]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.symptom-btn[data-light]').forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                selectedLight = btn.dataset.light;
+            });
+        });
+
+        // Photo upload
+        const uploadZone = document.getElementById('upload-zone');
+        const photoInput = document.getElementById('photo-input');
+        const previewContainer = document.getElementById('preview-container');
+        const previewImage = document.getElementById('preview-image');
+        const removeImage = document.getElementById('remove-image');
+
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('dragover');
+        });
+
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('dragover');
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                handleImage(file);
+            }
+        });
+
+        photoInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                handleImage(file);
+            }
+        });
+
+        function handleImage(file) {
+            uploadedImage = file;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImage.src = e.target.result;
+                uploadZone.style.display = 'none';
+                previewContainer.classList.add('show');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        removeImage.addEventListener('click', () => {
+            uploadedImage = null;
+            previewImage.src = '';
+            previewContainer.classList.remove('show');
+            uploadZone.style.display = 'block';
+            photoInput.value = '';
+        });
+
+        // Diagnose
+        document.getElementById('diagnose-btn').addEventListener('click', () => {
+            // Show loading
+            document.getElementById('loading').classList.add('show');
+
+            // Simulate AI analysis
+            setTimeout(() => {
+                const diagnosis = analyzePlant();
+                showResults(diagnosis);
+                document.getElementById('loading').classList.remove('show');
+            }, 2000);
+        });
+
+        function analyzePlant() {
+            // Count symptom matches for each diagnosis
+            let bestMatch = 'stress';
+            let bestScore = 0;
+
+            // Check for too little light symptoms
+            const lowLightSymptoms = ['yellowing', 'leggy', 'leaning', 'slow', 'small', 'pale', 'variegation', 'noflower'];
+            const lowLightScore = selectedSymptoms.filter(s => lowLightSymptoms.includes(s)).length;
+
+            // Check for too much light symptoms
+            const highLightSymptoms = ['browning', 'crispy', 'spots'];
+            const highLightScore = selectedSymptoms.filter(s => highLightSymptoms.includes(s)).length;
+
+            // Factor in current light situation
+            if (selectedLight === 'dark' || selectedLight === 'low') {
+                if (lowLightScore >= 2) {
+                    bestMatch = 'tooLittleLight';
+                    bestScore = lowLightScore;
+                }
+            } else if (selectedLight === 'bright') {
+                if (highLightScore >= 2) {
+                    bestMatch = 'tooMuchLight';
+                    bestScore = highLightScore;
+                }
+            }
+
+            // Check for severe issues (many symptoms)
+            if (selectedSymptoms.length >= 4) {
+                bestMatch = 'severe';
+            }
+
+            // Default fallback
+            if (selectedSymptoms.length > 0 && bestScore === 0) {
+                if (lowLightScore > highLightScore) {
+                    bestMatch = 'tooLittleLight';
+                } else if (highLightScore > lowLightScore) {
+                    bestMatch = 'tooMuchLight';
+                }
+            }
+
+            return diagnosisRules[bestMatch];
+        }
+
+        function showResults(diagnosis) {
+            document.getElementById('diagnosis-icon').textContent = diagnosis.icon;
+            document.getElementById('diagnosis-title').textContent = diagnosis.title;
+
+            const severityEl = document.getElementById('diagnosis-severity');
+            severityEl.textContent = diagnosis.severityText;
+            severityEl.className = 'diagnosis-severity severity-' + diagnosis.severity;
+
+            document.getElementById('diagnosis-explanation').textContent = diagnosis.explanation;
+
+            document.getElementById('diagnosis-causes').innerHTML = diagnosis.causes
+                .map(c => `<li>${c}</li>`).join('');
+
+            document.getElementById('diagnosis-actions').innerHTML = diagnosis.actions
+                .map(a => `<li>${a}</li>`).join('');
+
+            document.getElementById('checker-form').style.display = 'none';
+            document.getElementById('results').classList.add('show');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Try again
+        document.getElementById('try-again').addEventListener('click', () => {
+            // Reset state
+            selectedPlant = null;
+            selectedSymptoms = [];
+            selectedLight = null;
+            uploadedImage = null;
+
+            // Reset UI
+            document.querySelectorAll('.symptom-btn').forEach(b => b.classList.remove('selected'));
+            document.querySelectorAll('.selected-plant').forEach(p => p.classList.remove('show'));
+            previewContainer.classList.remove('show');
+            uploadZone.style.display = 'block';
+            photoInput.value = '';
+
+            // Show form
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('checker-form').style.display = 'block';
+            document.getElementById('checker-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navLinks = document.getElementById('nav-links');
+
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                mobileToggle.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+</html>

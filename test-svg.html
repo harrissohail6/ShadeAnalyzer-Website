@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Ellipse Rendering Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        svg {
+            border: 1px solid #ccc;
+            background: white;
+        }
+        .status {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .pass {
+            background: #d4edda;
+            color: #155724;
+        }
+        .fail {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <h1>SVG Ellipse Rendering Test Cases</h1>
+    <p>Testing ellipse elements with transforms and fills - simulating leaf rendering conditions</p>
+
+    <!-- Test 1: Basic Ellipse (Control) -->
+    <div class="test-section">
+        <h2>Test 1: Basic Ellipse (Control)</h2>
+        <p>Static ellipse created in HTML markup with solid fill</p>
+        <svg width="200" height="200" viewBox="0 0 200 200">
+            <ellipse cx="100" cy="100" rx="40" ry="20" fill="#4CAF50" />
+        </svg>
+        <div class="status pass">✓ Should always render</div>
+    </div>
+
+    <!-- Test 2: Ellipse with Transform -->
+    <div class="test-section">
+        <h2>Test 2: Ellipse with Transform (rotate)</h2>
+        <p>Ellipse with rotation transform applied</p>
+        <svg width="200" height="200" viewBox="0 0 200 200">
+            <ellipse cx="100" cy="100" rx="40" ry="20" fill="#8BC34A" transform="rotate(45 100 100)" />
+        </svg>
+        <div class="status pass">✓ Should render rotated</div>
+    </div>
+
+    <!-- Test 3: Ellipse in Group with Transform -->
+    <div class="test-section">
+        <h2>Test 3: Ellipse in Group with Transform</h2>
+        <p>Ellipse inside a &lt;g&gt; element with transform on the ellipse</p>
+        <svg width="200" height="200" viewBox="0 0 200 200">
+            <g>
+                <ellipse cx="100" cy="100" rx="40" ry="20" fill="#CDDC39" transform="rotate(-30 100 100)" />
+            </g>
+        </svg>
+        <div class="status pass">✓ Should render rotated in group</div>
+    </div>
+
+    <!-- Test 4: Multiple Ellipses in Group -->
+    <div class="test-section">
+        <h2>Test 4: Multiple Ellipses in Group (Leaf Pattern)</h2>
+        <p>Multiple ellipses with different rotations in one group - simulating leaves</p>
+        <svg width="200" height="200" viewBox="0 0 200 200">
+            <g>
+                <ellipse cx="100" cy="100" rx="35" ry="15" fill="#66BB6A" transform="rotate(0 100 100)" />
+                <ellipse cx="100" cy="100" rx="35" ry="15" fill="#81C784" transform="rotate(60 100 100)" />
+                <ellipse cx="100" cy="100" rx="35" ry="15" fill="#4CAF50" transform="rotate(120 100 100)" />
+                <ellipse cx="100" cy="100" rx="35" ry="15" fill="#66BB6A" transform="rotate(180 100 100)" />
+                <ellipse cx="100" cy="100" rx="35" ry="15" fill="#81C784" transform="rotate(240 100 100)" />
+                <ellipse cx="100" cy="100" rx="35" ry="15" fill="#4CAF50" transform="rotate(300 100 100)" />
+            </g>
+        </svg>
+        <div class="status pass">✓ Should render all 6 leaves in a circular pattern</div>
+    </div>
+
+    <!-- Test 5: Created via innerHTML -->
+    <div class="test-section">
+        <h2>Test 5: Created via innerHTML (Dynamic)</h2>
+        <p>SVG created dynamically using innerHTML - most similar to actual leaf rendering</p>
+        <div id="test5-container"></div>
+        <div id="test5-status" class="status">⏳ Running test...</div>
+    </div>
+
+    <!-- Test 6: Created via innerHTML with Group and Transforms -->
+    <div class="test-section">
+        <h2>Test 6: Full Dynamic Leaf Pattern (innerHTML)</h2>
+        <p>Complete leaf pattern created via innerHTML - exact simulation of tree leaves</p>
+        <div id="test6-container"></div>
+        <div id="test6-status" class="status">⏳ Running test...</div>
+    </div>
+
+    <!-- Test 7: appendChild vs innerHTML -->
+    <div class="test-section">
+        <h2>Test 7: DOM Methods Comparison</h2>
+        <div style="display: flex; gap: 20px;">
+            <div>
+                <p><strong>Using appendChild (DOM API)</strong></p>
+                <div id="test7a-container"></div>
+            </div>
+            <div>
+                <p><strong>Using innerHTML (String)</strong></p>
+                <div id="test7b-container"></div>
+            </div>
+        </div>
+        <div id="test7-status" class="status">⏳ Running test...</div>
+    </div>
+
+    <script>
+        // Test 5: Dynamic creation with innerHTML
+        function test5() {
+            const container = document.getElementById('test5-container');
+            const svgHTML = `
+                <svg width="200" height="200" viewBox="0 0 200 200" style="border: 1px solid #ccc; background: white;">
+                    <g>
+                        <ellipse cx="100" cy="100" rx="40" ry="20" fill="#9C27B0" transform="rotate(30 100 100)" />
+                    </g>
+                </svg>
+            `;
+            container.innerHTML = svgHTML;
+
+            setTimeout(() => {
+                const svg = container.querySelector('svg');
+                const ellipse = svg.querySelector('ellipse');
+                const status = document.getElementById('test5-status');
+
+                if (ellipse && ellipse.getBBox) {
+                    try {
+                        const bbox = ellipse.getBBox();
+                        status.className = 'status pass';
+                        status.textContent = `✓ Rendered successfully (BBox: ${bbox.width.toFixed(1)}x${bbox.height.toFixed(1)})`;
+                    } catch (e) {
+                        status.className = 'status fail';
+                        status.textContent = '✗ Failed to get BBox: ' + e.message;
+                    }
+                } else {
+                    status.className = 'status fail';
+                    status.textContent = '✗ Ellipse not found in DOM';
+                }
+            }, 100);
+        }
+
+        // Test 6: Full leaf pattern via innerHTML
+        function test6() {
+            const container = document.getElementById('test6-container');
+            let svgHTML = '<svg width="200" height="200" viewBox="0 0 200 200" style="border: 1px solid #ccc; background: white;"><g>';
+
+            const colors = ['#66BB6A', '#81C784', '#4CAF50', '#66BB6A', '#81C784', '#4CAF50'];
+            for (let i = 0; i < 6; i++) {
+                const angle = i * 60;
+                svgHTML += `<ellipse cx="100" cy="100" rx="35" ry="15" fill="${colors[i]}" transform="rotate(${angle} 100 100)" />`;
+            }
+            svgHTML += '</g></svg>';
+
+            container.innerHTML = svgHTML;
+
+            setTimeout(() => {
+                const svg = container.querySelector('svg');
+                const ellipses = svg.querySelectorAll('ellipse');
+                const status = document.getElementById('test6-status');
+
+                if (ellipses.length === 6) {
+                    let allRendered = true;
+                    ellipses.forEach((ellipse, i) => {
+                        try {
+                            const bbox = ellipse.getBBox();
+                            if (bbox.width === 0 || bbox.height === 0) {
+                                allRendered = false;
+                            }
+                        } catch (e) {
+                            allRendered = false;
+                        }
+                    });
+
+                    if (allRendered) {
+                        status.className = 'status pass';
+                        status.textContent = `✓ All ${ellipses.length} leaves rendered successfully`;
+                    } else {
+                        status.className = 'status fail';
+                        status.textContent = '✗ Some leaves failed to render';
+                    }
+                } else {
+                    status.className = 'status fail';
+                    status.textContent = `✗ Expected 6 leaves, found ${ellipses.length}`;
+                }
+            }, 100);
+        }
+
+        // Test 7: Compare appendChild vs innerHTML
+        function test7() {
+            // Test 7a: appendChild with proper SVG namespace
+            const container7a = document.getElementById('test7a-container');
+            const svg7a = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg7a.setAttribute('width', '150');
+            svg7a.setAttribute('height', '150');
+            svg7a.setAttribute('viewBox', '0 0 150 150');
+            svg7a.style.border = '1px solid #ccc';
+            svg7a.style.background = 'white';
+
+            const g7a = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            const ellipse7a = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+            ellipse7a.setAttribute('cx', '75');
+            ellipse7a.setAttribute('cy', '75');
+            ellipse7a.setAttribute('rx', '30');
+            ellipse7a.setAttribute('ry', '15');
+            ellipse7a.setAttribute('fill', '#E91E63');
+            ellipse7a.setAttribute('transform', 'rotate(45 75 75)');
+
+            g7a.appendChild(ellipse7a);
+            svg7a.appendChild(g7a);
+            container7a.appendChild(svg7a);
+
+            // Test 7b: innerHTML
+            const container7b = document.getElementById('test7b-container');
+            container7b.innerHTML = `
+                <svg width="150" height="150" viewBox="0 0 150 150" style="border: 1px solid #ccc; background: white;">
+                    <g>
+                        <ellipse cx="75" cy="75" rx="30" ry="15" fill="#E91E63" transform="rotate(45 75 75)" />
+                    </g>
+                </svg>
+            `;
+
+            setTimeout(() => {
+                const status = document.getElementById('test7-status');
+                const ellipse7a = container7a.querySelector('ellipse');
+                const ellipse7b = container7b.querySelector('ellipse');
+
+                let results = [];
+
+                // Check 7a
+                if (ellipse7a) {
+                    try {
+                        const bbox = ellipse7a.getBBox();
+                        results.push(`appendChild: ✓ (${bbox.width.toFixed(1)}x${bbox.height.toFixed(1)})`);
+                    } catch (e) {
+                        results.push('appendChild: ✗ ' + e.message);
+                    }
+                } else {
+                    results.push('appendChild: ✗ Not found');
+                }
+
+                // Check 7b
+                if (ellipse7b) {
+                    try {
+                        const bbox = ellipse7b.getBBox();
+                        results.push(`innerHTML: ✓ (${bbox.width.toFixed(1)}x${bbox.height.toFixed(1)})`);
+                    } catch (e) {
+                        results.push('innerHTML: ✗ ' + e.message);
+                    }
+                } else {
+                    results.push('innerHTML: ✗ Not found');
+                }
+
+                status.className = 'status pass';
+                status.textContent = results.join(' | ');
+            }, 100);
+        }
+
+        // Run all dynamic tests
+        window.addEventListener('load', () => {
+            test5();
+            test6();
+            test7();
+        });
+    </script>
+</body>
+</html>

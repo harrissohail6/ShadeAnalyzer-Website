@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Shade Analyzer - Our Story</title>
+    <meta name="description" content="Learn about Shade Analyzer's mission to help plant parents everywhere. Founded by plant lovers, for plant lovers.">
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .about-page {
+            padding: 120px 0 80px;
+            min-height: 100vh;
+        }
+        .about-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .about-header h1 {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            margin-bottom: 16px;
+            color: var(--gray-900);
+        }
+        .about-header p {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .story-section {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 48px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 40px;
+        }
+        .story-section h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--gray-900);
+            margin-bottom: 24px;
+        }
+        .story-section p {
+            color: var(--gray-700);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1.0625rem;
+        }
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .value-card {
+            background: linear-gradient(135deg, var(--green-50), white);
+            border: 1px solid var(--green-100);
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            text-align: center;
+        }
+        .value-card .icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--green-400), var(--green-500));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+        .value-card .icon svg {
+            width: 28px;
+            height: 28px;
+            color: white;
+        }
+        .value-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            color: var(--gray-900);
+            margin-bottom: 12px;
+        }
+        .value-card p {
+            color: var(--gray-600);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .mission-box {
+            background: linear-gradient(135deg, var(--green-500), var(--green-600));
+            border-radius: var(--radius-xl);
+            padding: 48px;
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+        }
+        .mission-box h2 {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            margin-bottom: 16px;
+        }
+        .mission-box p {
+            font-size: 1.125rem;
+            line-height: 1.7;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 40px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-item .number {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        .stat-item .label {
+            font-size: 0.9375rem;
+            opacity: 0.9;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--green-600);
+            font-weight: 600;
+            margin-bottom: 32px;
+            transition: color 0.2s;
+        }
+        .back-link:hover {
+            color: var(--green-700);
+        }
+        @media (max-width: 768px) {
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            .story-section {
+                padding: 24px;
+                margin: 0 16px 24px;
+            }
+            .about-header h1 {
+                font-size: 2rem;
+            }
+            .mission-box {
+                padding: 32px 24px;
+                margin: 24px 16px 0;
+            }
+            .stats-row {
+                flex-direction: column;
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 40 40" fill="none">
+                            <circle cx="20" cy="20" r="18" stroke="url(#logo-gradient)" stroke-width="2"/>
+                            <path d="M20 8C20 8 12 16 12 22C12 26.4183 15.5817 30 20 30C24.4183 30 28 26.4183 28 22C28 16 20 8 20 8Z" fill="url(#logo-gradient)"/>
+                            <circle cx="20" cy="10" r="4" fill="#FFD93D"/>
+                            <defs>
+                                <linearGradient id="logo-gradient" x1="0" y1="0" x2="40" y2="40">
+                                    <stop offset="0%" stop-color="#34D399"/>
+                                    <stop offset="100%" stop-color="#059669"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Shade Analyzer</span>
+                </a>
+                <div class="nav-actions">
+                    <a href="index.html#buy" class="btn btn-primary nav-cta">
+                        <span>Get Shade Analyzer</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="about-page">
+        <div class="container">
+            <a href="index.html" class="back-link">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M15 10H5M5 10L10 5M5 10L10 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Back to Home
+            </a>
+
+            <div class="about-header">
+                <h1>About Shade Analyzer</h1>
+                <p>We're on a mission to help every plant parent find the perfect spot for their green companions.</p>
+            </div>
+
+            <div class="about-content">
+                <div class="story-section">
+                    <h2>Our Story</h2>
+                    <p>Shade Analyzer was born from frustration - and a lot of dead plants. Our founder, like many plant enthusiasts, couldn't understand why some plants thrived while others wilted in seemingly identical conditions. The answer, it turned out, was light.</p>
+                    <p>After losing yet another beloved Fiddle Leaf Fig, we discovered that what we thought was "bright indirect light" was actually quite dim. The problem? Human eyes are terrible at judging the kind of light plants actually need. We see brightness, but plants need specific wavelengths measured in PPFD (Photosynthetic Photon Flux Density).</p>
+                    <p>Professional PPFD meters existed, but they cost thousands of dollars and were designed for commercial greenhouses, not home plant parents. We knew there had to be a better way.</p>
+                    <p>So we built Shade Analyzer - a professional-grade PPFD sensor that anyone can afford and use. Combined with our free mobile app and database of 10,000+ plants, we've made it possible for anyone to find the perfect spot for any plant.</p>
+                </div>
+
+                <div class="story-section">
+                    <h2>What We Believe</h2>
+                    <div class="values-grid">
+                        <div class="value-card">
+                            <div class="icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                                </svg>
+                            </div>
+                            <h3>Science, Not Guessing</h3>
+                            <p>We believe in data-driven plant care. No more "bright indirect light" confusion - just real numbers that actually mean something.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"/>
+                                    <path d="M12 6V12L16 14"/>
+                                </svg>
+                            </div>
+                            <h3>No Subscriptions</h3>
+                            <p>We hate subscriptions as much as you do. Buy once, own forever. All features included, no premium tiers, no hidden fees.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                            </div>
+                            <h3>Built with Love</h3>
+                            <p>We're plant parents too. Every feature we build comes from real problems we've faced with our own plant collections.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mission-box">
+                    <h2>Our Mission</h2>
+                    <p>To eliminate plant guesswork forever. We envision a world where every plant parent - from beginners to experts - can give their plants exactly what they need to thrive. Because when plants thrive, people thrive too.</p>
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="number">10,000+</div>
+                            <div class="label">Happy Customers</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">50</div>
+                            <div class="label">States Served</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">97.3%</div>
+                            <div class="label">Accuracy Rate</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">4.95</div>
+                            <div class="label">Average Rating</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2024 Shade Analyzer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+</body>
+</html>
