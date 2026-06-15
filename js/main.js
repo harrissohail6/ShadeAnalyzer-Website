@@ -1,6 +1,6 @@
 /**
- * Shade Analyzer - Main JavaScript
- * Interactive functionality for the Shade Analyzer website
+ * GardenShade - Main JavaScript
+ * Interactive functionality for the GardenShade website
  */
 
 (function() {
@@ -884,7 +884,7 @@
                 <div class="exit-popup-content">
                     <button class="exit-popup-close">&times;</button>
                     <h3>Wait! Don't let your plants down!</h3>
-                    <p>Get 10% off your Shade Analyzer with code: STAYGREEN</p>
+                    <p>Get 10% off your GardenShade with code: STAYGREEN</p>
                     <a href="#buy" class="btn btn-primary">Get My Discount</a>
                 </div>
             `;
@@ -910,7 +910,7 @@
     // ========================================
     // Console Easter Egg
     // ========================================
-    console.log('%c🌱 Shade Analyzer', 'font-size: 24px; font-weight: bold; color: #34D399;');
+    console.log('%c🌱 GardenShade', 'font-size: 24px; font-weight: bold; color: #34D399;');
     console.log('%cHelping plants find their happy place since 2024', 'font-size: 14px; color: #6B7280;');
     console.log('%cBuilt with love for plant parents everywhere 💚', 'font-size: 12px; color: #059669;');
 

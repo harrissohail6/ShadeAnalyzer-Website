@@ -1,5 +1,5 @@
 /**
- * Shade Analyzer - Plant Diagnosis Tool
+ * GardenShade - Plant Diagnosis Tool
  * Interactive symptom checker for plant light issues
  */
 
@@ -280,7 +280,7 @@
             icon: '🔍',
             description: 'Based on your inputs, we recommend measuring your actual light levels to get precise recommendations.',
             recommendations: [
-                'Use Shade Analyzer to measure exact PPFD levels',
+                'Use GardenShade to measure exact PPFD levels',
                 'Compare readings to your specific plant\'s requirements',
                 'Monitor light throughout the day - it changes!',
                 'Different spots in the same room can vary dramatically'
@@ -327,7 +327,7 @@
                     </p>
                 </div>
                 <a href="#buy" class="result-cta">
-                    Get Accurate Readings with Shade Analyzer
+                    Get Accurate Readings with GardenShade
                     <span>→</span>
                 </a>
             `;

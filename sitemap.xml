@@ -14,12 +14,12 @@
         <priority>1.0</priority>
         <image:image>
             <image:loc>https://shadeanalyzer.com/images/product.jpg</image:loc>
-            <image:title>Shade Analyzer - Smart Plant Light Meter</image:title>
+            <image:title>GardenShade - Smart Plant Light Meter</image:title>
             <image:caption>Professional-grade PPFD measurement device for finding the perfect spot for any plant</image:caption>
         </image:image>
         <image:image>
             <image:loc>https://shadeanalyzer.com/images/og-image.jpg</image:loc>
-            <image:title>Shade Analyzer Product Overview</image:title>
+            <image:title>GardenShade Product Overview</image:title>
             <image:caption>America's #1 rated plant light meter with 97.3% accuracy</image:caption>
         </image:image>
     </url>
@@ -32,7 +32,7 @@
         <priority>0.9</priority>
         <image:image>
             <image:loc>https://shadeanalyzer.com/images/step-1.jpg</image:loc>
-            <image:title>Step 1: Place Shade Analyzer</image:title>
+            <image:title>Step 1: Place GardenShade</image:title>
         </image:image>
         <image:image>
             <image:loc>https://shadeanalyzer.com/images/step-2.jpg</image:loc>

@@ -200,7 +200,7 @@ class SalesTicker {
                 <div class="sales-ticker-icon">🌿</div>
                 <div class="sales-ticker-text">
                     <span class="sales-ticker-name"></span> from <span class="sales-ticker-location"></span>
-                    <span class="sales-ticker-action">just purchased Shade Analyzer</span>
+                    <span class="sales-ticker-action">just purchased GardenShade</span>
                 </div>
                 <div class="sales-ticker-time"></div>
                 <button class="sales-ticker-close" aria-label="Close">&times;</button>

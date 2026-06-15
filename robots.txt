@@ -1,4 +1,4 @@
-# Robots.txt for Shade Analyzer
+# Robots.txt for GardenShade
 # https://shadeanalyzer.com/
 
 # Allow all search engines full access

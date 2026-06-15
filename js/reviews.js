@@ -12,7 +12,7 @@
             name: "Jessica M.",
             initials: "JM",
             rating: 5,
-            text: "I've killed probably 15 plants over the past two years. My boyfriend joked I should be banned from plant stores. Got the Shade Analyzer, discovered my 'bright' living room is actually quite dim, moved my plants to the bedroom window and <strong>they grew 6 new leaves in a month</strong>. I literally cried.",
+            text: "I've killed probably 15 plants over the past two years. My boyfriend joked I should be banned from plant stores. Got the GardenShade, discovered my 'bright' living room is actually quite dim, moved my plants to the bedroom window and <strong>they grew 6 new leaves in a month</strong>. I literally cried.",
             time: "2 weeks ago",
             helpful: 127,
             featured: true
@@ -66,7 +66,7 @@
             name: "Sarah C.",
             initials: "SC",
             rating: 5,
-            text: "Bought this for my apartment with only north-facing windows. Turns out I CAN grow more than just low-light plants! Shade Analyzer helped me find pockets of usable light I never knew existed.",
+            text: "Bought this for my apartment with only north-facing windows. Turns out I CAN grow more than just low-light plants! GardenShade helped me find pockets of usable light I never knew existed.",
             time: "3 weeks ago",
             helpful: 78
         },
@@ -74,7 +74,7 @@
             name: "Marcus L.",
             initials: "ML",
             rating: 5,
-            text: "My wife has 47 plants (I counted). She's been struggling with a few that kept dying. Shade Analyzer solved it in 10 minutes. Now she's the happiest plant mom in Denver.",
+            text: "My wife has 47 plants (I counted). She's been struggling with a few that kept dying. GardenShade solved it in 10 minutes. Now she's the happiest plant mom in Denver.",
             time: "2 weeks ago",
             helpful: 112
         },
@@ -146,7 +146,7 @@
             name: "Maria G.",
             initials: "MG",
             rating: 5,
-            text: "My herb garden on the windowsill kept failing. Shade Analyzer showed me exactly which herbs would work in that light level. Fresh basil every day now!",
+            text: "My herb garden on the windowsill kept failing. GardenShade showed me exactly which herbs would work in that light level. Fresh basil every day now!",
             time: "3 weeks ago",
             helpful: 91
         },
@@ -234,7 +234,7 @@
             name: "Jason M.",
             initials: "JM",
             rating: 5,
-            text: "Work from home and wanted plants in my office but it's pretty dark. Shade Analyzer found the one corner with enough light and suggested perfect low-light plants.",
+            text: "Work from home and wanted plants in my office but it's pretty dark. GardenShade found the one corner with enough light and suggested perfect low-light plants.",
             time: "3 weeks ago",
             helpful: 88
         },
@@ -354,7 +354,7 @@
             name: "Christina B.",
             initials: "CB",
             rating: 5,
-            text: "My peace lily hasn't bloomed in 4 years. Shade Analyzer said it needed MORE light (I thought they were low light!). Moved it and blooms appeared in 8 weeks!",
+            text: "My peace lily hasn't bloomed in 4 years. GardenShade said it needed MORE light (I thought they were low light!). Moved it and blooms appeared in 8 weeks!",
             time: "1 month ago",
             helpful: 278
         },
